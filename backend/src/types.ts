@@ -90,3 +90,30 @@ export interface AgendamentoView extends IAgendamento {
   servico_nome: string;
   usuario_nome: string;
 }
+
+// ---------- Reservas (agendamento público de lavagem) ----------
+export type ReservaStatus = 'pendente' | 'pago' | 'cancelado';
+
+export interface CreateReservaDTO {
+  cliente_nome: string;
+  cliente_telefone: string;
+  servico: string;
+  data_agendada: string;
+  horario: string;
+}
+
+export interface IReserva extends CreateReservaDTO {
+  id?: number;
+  status: ReservaStatus;
+}
+
+export interface SlotDisponivel {
+  horario: string;
+  disponivel: boolean;
+}
+
+export interface Disponibilidade {
+  data: string;
+  slots: SlotDisponivel[];
+  lotado: boolean;
+}

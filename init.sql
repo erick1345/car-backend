@@ -61,3 +61,21 @@ CREATE TABLE IF NOT EXISTS agendamentos (
     REFERENCES servicos(id),
   UNIQUE KEY uq_slot (data_agendada, horario)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------
+-- Reservas de lavagem (agendamento público, sem login).
+-- UNIQUE(data, horario) garante que um horário só é reservado uma vez:
+-- assim que alguém marca (status 'pendente') o slot fica indisponível;
+-- o pagamento apenas confirma (status 'pago').
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS reservas (
+  id               INT AUTO_INCREMENT PRIMARY KEY,
+  cliente_nome     VARCHAR(120) NOT NULL,
+  cliente_telefone VARCHAR(20)  NOT NULL,
+  servico          VARCHAR(120) NOT NULL DEFAULT '',
+  data_agendada    DATE NOT NULL,
+  horario          TIME NOT NULL,
+  status           ENUM('pendente','pago','cancelado') NOT NULL DEFAULT 'pendente',
+  created_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_reserva_slot (data_agendada, horario)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
