@@ -13,6 +13,7 @@ import { RegisterDTO, LoginDTO, UpdateProfileDTO } from './types';
 import servicoRoutes from './routes/servicoRoutes';
 import produtoRoutes from './routes/produtoRoutes';
 import agendamentoRoutes from './routes/agendamentoRoutes';
+import reservaRoutes from './routes/reservaRoutes';
 
 const app = express();
 
@@ -73,5 +74,8 @@ app.put('/users/profile', authMiddleware, async (req: Request, res: Response) =>
 app.use('/servicos', servicoRoutes);
 app.use('/produtos', produtoRoutes);
 app.use('/agendamentos', agendamentoRoutes);
+
+// Agendamento público de lavagem (sem login)
+app.use('/reservas', reservaRoutes);
 
 export { app };
